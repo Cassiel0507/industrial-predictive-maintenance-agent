@@ -1,0 +1,122 @@
+{
+  "evaluation_version": "1.0",
+  "scope": "Offline evaluation preparation only. Synthetic SOP judgments are not industrial ground truth.",
+  "dataset": {
+    "path": "data/evaluation/sop_relevance.json",
+    "case_count": 20,
+    "judgment_source": "manual_synthetic_sop_review",
+    "notes": "Twenty manually curated document-level relevance judgments grounded in the ten fictional SOPs under documents/sop/. The corpus and its project-specific ERR-* codes are synthetic; judgments are not industrial ground truth, do not assert AI4I failure labels as causes, and must not be used as real maintenance instructions."
+  },
+  "ml": {
+    "status": "UNAVAILABLE",
+    "metadata_source": "reports/ml/model_metadata.json",
+    "development_cross_validation": null,
+    "development_cross_validation_status": "UNAVAILABLE",
+    "final_untouched_test": null,
+    "final_untouched_test_status": "UNAVAILABLE",
+    "model_identity": null,
+    "saved_decision_threshold": null,
+    "features": [
+      "product_type",
+      "air_temperature_k",
+      "process_temperature_k",
+      "rotational_speed_rpm",
+      "torque_nm",
+      "tool_wear_min",
+      "temperature_difference_k",
+      "estimated_mechanical_power_w"
+    ],
+    "target": "Machine failure",
+    "note": "Task 3.2 model_metadata.json was not found. No model was retrained and no missing metric was estimated."
+  },
+  "retrieval": {
+    "status": "NOT_EVALUATED",
+    "metrics_implemented": [
+      "Recall@1",
+      "Recall@3",
+      "Recall@5"
+    ],
+    "relevance_unit": "unique SOP document ID",
+    "reason": "The local MockHybridSearchBackend preserves fixture order and does not produce meaningful search rankings. No retrieval results were used to calculate performance metrics.",
+    "real_azure_ai_search_quality": "PENDING"
+  },
+  "work_order": {
+    "status": "OFFLINE_CONTRACT_CHECK_EXECUTED",
+    "fixture": "DeterministicMockWorkOrderAgent with empty SOP evidence",
+    "checks": {
+      "structured_output_valid": true,
+      "required_fields_present": true,
+      "evidence_reference_structure_valid": true,
+      "evidence_available": false,
+      "evidence_provenance_consistent": true,
+      "expected_evidence_topics_represented": null,
+      "expected_sections_represented": null,
+      "remains_unapproved": true,
+      "unsupported_root_cause_claims": [],
+      "recommendation_contradictions": null,
+      "manual_content_review_required": true,
+      "error": null
+    },
+    "manual_content_review": "PENDING",
+    "real_llm_quality": "NOT_EVALUATED",
+    "limitations": "Rule-based checks cover schema, provenance, selected explicit claims, and lexical topic presence. They do not establish semantic correctness or replace qualified manual review."
+  },
+  "end_to_end": {
+    "status": "MOCKED_PIPELINE_CONTRACT_CHECKS_EXECUTED",
+    "checks": [
+      {
+        "scenario": "normal_prediction",
+        "status": "passed",
+        "details": "Label 0 returned without retrieval or work-order generation."
+      },
+      {
+        "scenario": "failure_prediction",
+        "status": "passed",
+        "details": "Label 1 retrieved evidence before drafting; evidence was preserved and the draft remained unapproved."
+      },
+      {
+        "scenario": "retrieval_failure",
+        "status": "passed",
+        "details": "Retrieval failure propagated; no work-order agent was called."
+      },
+      {
+        "scenario": "llm_client_failure",
+        "status": "passed",
+        "details": "LLM client failure propagated without a fallback draft."
+      },
+      {
+        "scenario": "invalid_structured_output",
+        "status": "passed",
+        "details": "Invalid structured output was rejected without a draft."
+      },
+      {
+        "scenario": "invalid_evidence_reference",
+        "status": "passed",
+        "details": "A citation absent from retrieved chunks was rejected."
+      },
+      {
+        "scenario": "model_prediction_failure",
+        "status": "passed",
+        "details": "Model failure propagated before retrieval or agent execution."
+      }
+    ],
+    "real_model_quality": "NOT_EVALUATED"
+  },
+  "services": {
+    "azure_ai_search": "NOT_CALLED",
+    "azure_ai_foundry_or_llm": "NOT_CALLED",
+    "snowflake": "NOT_CALLED",
+    "external_network": "NOT_USED"
+  },
+  "features": [
+    "product_type",
+    "air_temperature_k",
+    "process_temperature_k",
+    "rotational_speed_rpm",
+    "torque_nm",
+    "tool_wear_min",
+    "temperature_difference_k",
+    "estimated_mechanical_power_w"
+  ],
+  "target": "Machine failure"
+}

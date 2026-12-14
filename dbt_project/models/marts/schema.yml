@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: mart_machine_features
+    description: >
+      One row per AI4I observation with physically meaningful point-wise features.
+      No temporal features or machine histories are derived. Model input candidates
+      are product_type, sensor measurements, temperature_difference_k, and
+      estimated_mechanical_power_w. udi and product_id identify records and are not
+      model inputs. machine_failure, twf, hdf, pwf, osf, and rnf are output targets,
+      not input features; their final prediction strategy remains undecided.
+    columns:
+      - name: udi
+        description: Source row identifier; not a machine identifier.
+        data_tests:
+          - unique
+          - not_null
+      - name: product_type
+        description: Candidate categorical input feature.
+      - name: air_temperature_k
+        description: Candidate sensor input feature.
+      - name: process_temperature_k
+        description: Candidate sensor input feature.
+      - name: rotational_speed_rpm
+        description: Candidate sensor input feature.
+      - name: torque_nm
+        description: Candidate sensor input feature.
+      - name: tool_wear_min
+        description: Candidate sensor input feature.
+      - name: temperature_difference_k
+        description: Point-wise process temperature minus air temperature.
+      - name: estimated_mechanical_power_w
+        description: Point-wise estimated mechanical power in watts.
+      - name: machine_failure
+        description: Dataset target label, never a model input feature.
+      - name: twf
+        description: Dataset failure-mode target label, never a model input feature.
+      - name: hdf
+        description: Dataset failure-mode target label, never a model input feature.
+      - name: pwf
+        description: Dataset failure-mode target label, never a model input feature.
+      - name: osf
+        description: Dataset failure-mode target label, never a model input feature.
+      - name: rnf
+        description: Dataset failure-mode target label, never a model input feature.

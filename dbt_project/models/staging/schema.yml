@@ -1,0 +1,113 @@
+version: 2
+
+sources:
+  - name: ai4i
+    description: Raw AI4I records loaded into Snowflake without fabricated history.
+    database: "{{ target.database }}"
+    schema: "{{ target.schema }}"
+    tables:
+      - name: raw_sensor_data
+        identifier: RAW_SENSOR_DATA
+        description: >
+          Original AI4I observation fields mapped to snake_case Snowflake columns.
+          UDI identifies a dataset row, not a physical machine.
+        columns:
+          - name: udi
+            description: Source row identifier; not a machine identifier.
+          - name: product_id
+            description: Original product identifier from the dataset.
+          - name: product_type
+            description: Product quality type (L, M, or H).
+          - name: air_temperature_k
+            description: Air temperature in kelvin.
+          - name: process_temperature_k
+            description: Process temperature in kelvin.
+          - name: rotational_speed_rpm
+            description: Rotational speed in revolutions per minute.
+          - name: torque_nm
+            description: Torque in newton metres.
+          - name: tool_wear_min
+            description: Tool wear in minutes.
+          - name: machine_failure
+            description: Dataset failure indicator; preserve as a target.
+          - name: twf
+            description: Dataset tool wear failure label; preserve as a target.
+          - name: hdf
+            description: Dataset heat dissipation failure label; preserve as a target.
+          - name: pwf
+            description: Dataset power failure label; preserve as a target.
+          - name: osf
+            description: Dataset overstrain failure label; preserve as a target.
+          - name: rnf
+            description: Dataset random failure label; preserve as a target.
+
+models:
+  - name: stg_sensor_cleaned
+    description: >
+      Explicitly cast raw AI4I fields. Invalid numeric casts become NULL and remain
+      visible to data tests; this model does not filter source rows.
+    columns:
+      - name: udi
+        data_tests:
+          - unique
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
+      - name: product_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["L", "M", "H"]
+      - name: air_temperature_k
+        data_tests:
+          - not_null
+      - name: process_temperature_k
+        data_tests:
+          - not_null
+      - name: rotational_speed_rpm
+        data_tests:
+          - not_null
+      - name: torque_nm
+        data_tests:
+          - not_null
+      - name: tool_wear_min
+        data_tests:
+          - not_null
+      - name: machine_failure
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: twf
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: hdf
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: pwf
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: osf
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: rnf
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]

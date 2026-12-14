@@ -1,0 +1,14 @@
+name: industrial_maintenance
+version: "0.1.0"
+config-version: 2
+
+profile: industrial_maintenance
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+clean-targets:
+  - "target"
+  - "dbt_packages"

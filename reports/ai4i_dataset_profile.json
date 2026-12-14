@@ -1,0 +1,960 @@
+{
+  "source": {
+    "source_url": "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip",
+    "dataset_id": 601,
+    "doi": "10.24432/C5HS5C",
+    "license": "CC BY 4.0",
+    "downloaded_at_utc": "2026-12-08T12:51:54+00:00",
+    "file_name": "ai4i2020.csv",
+    "row_count": 10000,
+    "column_count": 14,
+    "column_names": [
+      "UDI",
+      "Product ID",
+      "Type",
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]",
+      "Machine failure",
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ],
+    "official_dataset_url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "analysis_date_utc": "2026-12-08T12:54:49+00:00"
+  },
+  "analysis": {
+    "dataset_structure": {
+      "row_count": 10000,
+      "column_count": 14,
+      "column_names": [
+        "UDI",
+        "Product ID",
+        "Type",
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]",
+        "Machine failure",
+        "TWF",
+        "HDF",
+        "PWF",
+        "OSF",
+        "RNF"
+      ],
+      "expected_column_names": [
+        "UDI",
+        "Product ID",
+        "Type",
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]",
+        "Machine failure",
+        "TWF",
+        "HDF",
+        "PWF",
+        "OSF",
+        "RNF"
+      ],
+      "missing_expected_columns": [],
+      "unexpected_source_columns": [],
+      "column_order_matches_expected": true,
+      "dtypes": {
+        "UDI": "int64",
+        "Product ID": "str",
+        "Type": "str",
+        "Air temperature [K]": "float64",
+        "Process temperature [K]": "float64",
+        "Rotational speed [rpm]": "int64",
+        "Torque [Nm]": "float64",
+        "Tool wear [min]": "int64",
+        "Machine failure": "int64",
+        "TWF": "int64",
+        "HDF": "int64",
+        "PWF": "int64",
+        "OSF": "int64",
+        "RNF": "int64"
+      },
+      "memory_usage_bytes": 1190132,
+      "missing_values_per_column": {
+        "UDI": 0,
+        "Product ID": 0,
+        "Type": 0,
+        "Air temperature [K]": 0,
+        "Process temperature [K]": 0,
+        "Rotational speed [rpm]": 0,
+        "Torque [Nm]": 0,
+        "Tool wear [min]": 0,
+        "Machine failure": 0,
+        "TWF": 0,
+        "HDF": 0,
+        "PWF": 0,
+        "OSF": 0,
+        "RNF": 0
+      },
+      "duplicate_rows": 0,
+      "invalid_udi_records": 0,
+      "duplicate_udi_records": 0,
+      "duplicate_udi_values": 0,
+      "unique_product_id_count": 10000,
+      "duplicate_product_id_records": 0,
+      "type_value_counts": [
+        {
+          "value": "L",
+          "count": 6000
+        },
+        {
+          "value": "M",
+          "count": 2997
+        },
+        {
+          "value": "H",
+          "count": 1003
+        }
+      ],
+      "invalid_type_value_counts": [],
+      "product_id_prefix_type_check": {
+        "eligible_rows": 10000,
+        "matching_rows": 10000,
+        "mismatching_rows": 0
+      }
+    },
+    "numeric_summary": [
+      {
+        "column": "UDI",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": 0.0,
+        "minimum": 1.0,
+        "q25": 2500.75,
+        "median": 5000.5,
+        "mean": 5000.5,
+        "q75": 7500.25,
+        "maximum": 10000.0,
+        "standard_deviation": 2886.8956799071675
+      },
+      {
+        "column": "Air temperature [K]",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": 0.0,
+        "minimum": 295.3,
+        "q25": 298.3,
+        "median": 300.1,
+        "mean": 300.00493,
+        "q75": 301.5,
+        "maximum": 304.5,
+        "standard_deviation": 2.0002586829157516
+      },
+      {
+        "column": "Process temperature [K]",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": 0.0,
+        "minimum": 305.7,
+        "q25": 308.8,
+        "median": 310.1,
+        "mean": 310.00555999999995,
+        "q75": 311.1,
+        "maximum": 313.8,
+        "standard_deviation": 1.4837342191657208
+      },
+      {
+        "column": "Rotational speed [rpm]",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": 0.0,
+        "minimum": 1168.0,
+        "q25": 1423.0,
+        "median": 1503.0,
+        "mean": 1538.7761,
+        "q75": 1612.0,
+        "maximum": 2886.0,
+        "standard_deviation": 179.2840959134266
+      },
+      {
+        "column": "Torque [Nm]",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": 0.0,
+        "minimum": 3.8,
+        "q25": 33.2,
+        "median": 40.1,
+        "mean": 39.986909999999995,
+        "q75": 46.8,
+        "maximum": 76.6,
+        "standard_deviation": 9.968933725121337
+      },
+      {
+        "column": "Tool wear [min]",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": 0.0,
+        "minimum": 0.0,
+        "q25": 53.0,
+        "median": 108.0,
+        "mean": 107.951,
+        "q75": 162.0,
+        "maximum": 253.0,
+        "standard_deviation": 63.65414663663636
+      },
+      {
+        "column": "Machine failure",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": null,
+        "minimum": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "mean": 0.0339,
+        "q75": 0.0,
+        "maximum": 1.0,
+        "standard_deviation": 0.18098084265065362
+      },
+      {
+        "column": "TWF",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": null,
+        "minimum": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "mean": 0.0046,
+        "q75": 0.0,
+        "maximum": 1.0,
+        "standard_deviation": 0.06767051004531426
+      },
+      {
+        "column": "HDF",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": null,
+        "minimum": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "mean": 0.0115,
+        "q75": 0.0,
+        "maximum": 1.0,
+        "standard_deviation": 0.10662498247919606
+      },
+      {
+        "column": "PWF",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": null,
+        "minimum": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "mean": 0.0095,
+        "q75": 0.0,
+        "maximum": 1.0,
+        "standard_deviation": 0.09700871645943425
+      },
+      {
+        "column": "OSF",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": null,
+        "minimum": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "mean": 0.0098,
+        "q75": 0.0,
+        "maximum": 1.0,
+        "standard_deviation": 0.09851360562404211
+      },
+      {
+        "column": "RNF",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": null,
+        "minimum": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "mean": 0.0019,
+        "q75": 0.0,
+        "maximum": 1.0,
+        "standard_deviation": 0.043549737748530666
+      }
+    ],
+    "derived_feature_summary": [
+      {
+        "column": "temperature_difference_k",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": null,
+        "minimum": 7.599999999999966,
+        "q25": 9.299999999999955,
+        "median": 9.800000000000011,
+        "mean": 10.000630000000001,
+        "q75": 11.0,
+        "maximum": 12.100000000000023,
+        "standard_deviation": 1.0010938127779023
+      },
+      {
+        "column": "estimated_mechanical_power_w",
+        "finite_count": 10000,
+        "missing_count": 0,
+        "non_numeric_count": 0,
+        "infinite_count": 0,
+        "negative_count": 0,
+        "physically_invalid_negative_count": null,
+        "minimum": 1148.4406104462846,
+        "q25": 5561.184483531581,
+        "median": 6271.027343610193,
+        "mean": 6279.74495325343,
+        "q75": 7003.0027239333485,
+        "maximum": 10469.923004765633,
+        "standard_deviation": 1067.4182951178793
+      }
+    ],
+    "label_distribution": [
+      {
+        "label": "Machine failure",
+        "zero_count": 9661,
+        "one_count": 339,
+        "valid_count": 10000,
+        "missing_count": 0,
+        "invalid_count": 0,
+        "negative_rate": 0.9661,
+        "positive_rate": 0.0339
+      },
+      {
+        "label": "TWF",
+        "zero_count": 9954,
+        "one_count": 46,
+        "valid_count": 10000,
+        "missing_count": 0,
+        "invalid_count": 0,
+        "negative_rate": 0.9954,
+        "positive_rate": 0.0046
+      },
+      {
+        "label": "HDF",
+        "zero_count": 9885,
+        "one_count": 115,
+        "valid_count": 10000,
+        "missing_count": 0,
+        "invalid_count": 0,
+        "negative_rate": 0.9885,
+        "positive_rate": 0.0115
+      },
+      {
+        "label": "PWF",
+        "zero_count": 9905,
+        "one_count": 95,
+        "valid_count": 10000,
+        "missing_count": 0,
+        "invalid_count": 0,
+        "negative_rate": 0.9905,
+        "positive_rate": 0.0095
+      },
+      {
+        "label": "OSF",
+        "zero_count": 9902,
+        "one_count": 98,
+        "valid_count": 10000,
+        "missing_count": 0,
+        "invalid_count": 0,
+        "negative_rate": 0.9902,
+        "positive_rate": 0.0098
+      },
+      {
+        "label": "RNF",
+        "zero_count": 9981,
+        "one_count": 19,
+        "valid_count": 10000,
+        "missing_count": 0,
+        "invalid_count": 0,
+        "negative_rate": 0.9981,
+        "positive_rate": 0.0019
+      }
+    ],
+    "label_quality": {
+      "valid_rows_for_joint_label_analysis": 10000,
+      "rows_with_missing_or_invalid_labels": 0,
+      "udis_with_missing_or_invalid_labels": []
+    },
+    "failure_mode_count_distribution": {
+      "no_failure_mode": 9652,
+      "exactly_one": 324,
+      "exactly_two": 23,
+      "three_or_more": 1
+    },
+    "failure_mode_combinations": [
+      {
+        "bit_pattern": "00000",
+        "combination": "No failure-mode label",
+        "mode_count": 0,
+        "row_count": 9652,
+        "row_rate": 0.9652
+      },
+      {
+        "bit_pattern": "00001",
+        "combination": "RNF",
+        "mode_count": 1,
+        "row_count": 18,
+        "row_rate": 0.0018
+      },
+      {
+        "bit_pattern": "00010",
+        "combination": "OSF",
+        "mode_count": 1,
+        "row_count": 78,
+        "row_rate": 0.0078
+      },
+      {
+        "bit_pattern": "00100",
+        "combination": "PWF",
+        "mode_count": 1,
+        "row_count": 80,
+        "row_rate": 0.008
+      },
+      {
+        "bit_pattern": "01000",
+        "combination": "HDF",
+        "mode_count": 1,
+        "row_count": 106,
+        "row_rate": 0.0106
+      },
+      {
+        "bit_pattern": "10000",
+        "combination": "TWF",
+        "mode_count": 1,
+        "row_count": 42,
+        "row_rate": 0.0042
+      },
+      {
+        "bit_pattern": "00110",
+        "combination": "PWF + OSF",
+        "mode_count": 2,
+        "row_count": 11,
+        "row_rate": 0.0011
+      },
+      {
+        "bit_pattern": "01010",
+        "combination": "HDF + OSF",
+        "mode_count": 2,
+        "row_count": 6,
+        "row_rate": 0.0006
+      },
+      {
+        "bit_pattern": "01100",
+        "combination": "HDF + PWF",
+        "mode_count": 2,
+        "row_count": 3,
+        "row_rate": 0.0003
+      },
+      {
+        "bit_pattern": "10001",
+        "combination": "TWF + RNF",
+        "mode_count": 2,
+        "row_count": 1,
+        "row_rate": 0.0001
+      },
+      {
+        "bit_pattern": "10010",
+        "combination": "TWF + OSF",
+        "mode_count": 2,
+        "row_count": 2,
+        "row_rate": 0.0002
+      },
+      {
+        "bit_pattern": "10110",
+        "combination": "TWF + PWF + OSF",
+        "mode_count": 3,
+        "row_count": 1,
+        "row_rate": 0.0001
+      }
+    ],
+    "failure_mode_cooccurrence_matrix": {
+      "TWF": {
+        "TWF": 46,
+        "HDF": 0,
+        "PWF": 1,
+        "OSF": 3,
+        "RNF": 1
+      },
+      "HDF": {
+        "TWF": 0,
+        "HDF": 115,
+        "PWF": 3,
+        "OSF": 6,
+        "RNF": 0
+      },
+      "PWF": {
+        "TWF": 1,
+        "HDF": 3,
+        "PWF": 95,
+        "OSF": 12,
+        "RNF": 0
+      },
+      "OSF": {
+        "TWF": 3,
+        "HDF": 6,
+        "PWF": 12,
+        "OSF": 98,
+        "RNF": 0
+      },
+      "RNF": {
+        "TWF": 1,
+        "HDF": 0,
+        "PWF": 0,
+        "OSF": 0,
+        "RNF": 19
+      }
+    },
+    "pairwise_cooccurrence": [
+      {
+        "label_a": "TWF",
+        "label_b": "HDF",
+        "both_positive_count": 0,
+        "p_b_given_a": 0.0,
+        "p_a_given_b": 0.0
+      },
+      {
+        "label_a": "TWF",
+        "label_b": "PWF",
+        "both_positive_count": 1,
+        "p_b_given_a": 0.021739130434782608,
+        "p_a_given_b": 0.010526315789473684
+      },
+      {
+        "label_a": "TWF",
+        "label_b": "OSF",
+        "both_positive_count": 3,
+        "p_b_given_a": 0.06521739130434782,
+        "p_a_given_b": 0.030612244897959183
+      },
+      {
+        "label_a": "TWF",
+        "label_b": "RNF",
+        "both_positive_count": 1,
+        "p_b_given_a": 0.021739130434782608,
+        "p_a_given_b": 0.05263157894736842
+      },
+      {
+        "label_a": "HDF",
+        "label_b": "PWF",
+        "both_positive_count": 3,
+        "p_b_given_a": 0.02608695652173913,
+        "p_a_given_b": 0.031578947368421054
+      },
+      {
+        "label_a": "HDF",
+        "label_b": "OSF",
+        "both_positive_count": 6,
+        "p_b_given_a": 0.05217391304347826,
+        "p_a_given_b": 0.061224489795918366
+      },
+      {
+        "label_a": "HDF",
+        "label_b": "RNF",
+        "both_positive_count": 0,
+        "p_b_given_a": 0.0,
+        "p_a_given_b": 0.0
+      },
+      {
+        "label_a": "PWF",
+        "label_b": "OSF",
+        "both_positive_count": 12,
+        "p_b_given_a": 0.12631578947368421,
+        "p_a_given_b": 0.12244897959183673
+      },
+      {
+        "label_a": "PWF",
+        "label_b": "RNF",
+        "both_positive_count": 0,
+        "p_b_given_a": 0.0,
+        "p_a_given_b": 0.0
+      },
+      {
+        "label_a": "OSF",
+        "label_b": "RNF",
+        "both_positive_count": 0,
+        "p_b_given_a": 0.0,
+        "p_a_given_b": 0.0
+      }
+    ],
+    "machine_failure_consistency": {
+      "rows_analyzed": 10000,
+      "both_indicate_failure": 330,
+      "both_indicate_no_failure": 9643,
+      "mode_positive_machine_failure_zero": 18,
+      "machine_failure_one_no_mode": 9,
+      "inconsistent_rows": 27
+    },
+    "inconsistent_udis": [
+      1222,
+      1303,
+      1438,
+      1749,
+      2073,
+      2560,
+      2750,
+      3066,
+      3453,
+      4045,
+      4685,
+      5472,
+      5490,
+      5496,
+      5510,
+      5537,
+      5554,
+      5640,
+      5942,
+      6092,
+      6479,
+      6914,
+      6961,
+      7489,
+      7869,
+      8507,
+      9016
+    ],
+    "feature_summary_by_machine_failure": [
+      {
+        "machine_failure": 0,
+        "feature": "Air temperature [K]",
+        "count": 9661,
+        "mean": 299.9739985508746,
+        "median": 300.0,
+        "standard_deviation": 1.9907479694438195,
+        "minimum": 295.3,
+        "q25": 298.3,
+        "q75": 301.5,
+        "maximum": 304.5
+      },
+      {
+        "machine_failure": 0,
+        "feature": "Process temperature [K]",
+        "count": 9661,
+        "mean": 309.99556981678916,
+        "median": 310.0,
+        "standard_deviation": 1.4868460647646986,
+        "minimum": 305.7,
+        "q25": 308.8,
+        "q75": 311.1,
+        "maximum": 313.8
+      },
+      {
+        "machine_failure": 0,
+        "feature": "Rotational speed [rpm]",
+        "count": 9661,
+        "mean": 1540.2600144912535,
+        "median": 1507.0,
+        "standard_deviation": 167.39473403228348,
+        "minimum": 1168.0,
+        "q25": 1429.0,
+        "q75": 1615.0,
+        "maximum": 2695.0
+      },
+      {
+        "machine_failure": 0,
+        "feature": "Torque [Nm]",
+        "count": 9661,
+        "mean": 39.62965531518476,
+        "median": 39.9,
+        "standard_deviation": 9.472080111077105,
+        "minimum": 12.6,
+        "q25": 33.1,
+        "q75": 46.3,
+        "maximum": 70.0
+      },
+      {
+        "machine_failure": 0,
+        "feature": "Tool wear [min]",
+        "count": 9661,
+        "mean": 106.69371700652107,
+        "median": 107.0,
+        "standard_deviation": 62.94579046389409,
+        "minimum": 0.0,
+        "q25": 52.0,
+        "q75": 160.0,
+        "maximum": 246.0
+      },
+      {
+        "machine_failure": 1,
+        "feature": "Air temperature [K]",
+        "count": 339,
+        "mean": 300.88643067846607,
+        "median": 301.6,
+        "standard_deviation": 2.071472606797602,
+        "minimum": 295.6,
+        "q25": 299.1,
+        "q75": 302.5,
+        "maximum": 304.4
+      },
+      {
+        "machine_failure": 1,
+        "feature": "Process temperature [K]",
+        "count": 339,
+        "mean": 310.2902654867257,
+        "median": 310.4,
+        "standard_deviation": 1.3636856993841047,
+        "minimum": 306.1,
+        "q25": 309.5,
+        "q75": 311.2,
+        "maximum": 313.7
+      },
+      {
+        "machine_failure": 1,
+        "feature": "Rotational speed [rpm]",
+        "count": 339,
+        "mean": 1496.486725663717,
+        "median": 1365.0,
+        "standard_deviation": 384.94354727230365,
+        "minimum": 1181.0,
+        "q25": 1326.5,
+        "q75": 1421.5,
+        "maximum": 2886.0
+      },
+      {
+        "machine_failure": 1,
+        "feature": "Torque [Nm]",
+        "count": 339,
+        "mean": 50.16814159292036,
+        "median": 53.7,
+        "standard_deviation": 16.374498133978197,
+        "minimum": 3.8,
+        "q25": 45.95,
+        "q75": 61.2,
+        "maximum": 76.6
+      },
+      {
+        "machine_failure": 1,
+        "feature": "Tool wear [min]",
+        "count": 339,
+        "mean": 143.78171091445427,
+        "median": 165.0,
+        "standard_deviation": 72.75987593568681,
+        "minimum": 0.0,
+        "q25": 84.5,
+        "q75": 207.5,
+        "maximum": 253.0
+      }
+    ],
+    "sensor_feature_correlation": {
+      "Air temperature [K]": {
+        "Air temperature [K]": 1.0,
+        "Process temperature [K]": 0.8761071581166637,
+        "Rotational speed [rpm]": 0.022670458795535774,
+        "Torque [Nm]": -0.013777823050932982,
+        "Tool wear [min]": 0.013852827663160141
+      },
+      "Process temperature [K]": {
+        "Air temperature [K]": 0.8761071581166637,
+        "Process temperature [K]": 1.0,
+        "Rotational speed [rpm]": 0.019276713901797683,
+        "Torque [Nm]": -0.01406061311689268,
+        "Tool wear [min]": 0.013487517120005912
+      },
+      "Rotational speed [rpm]": {
+        "Air temperature [K]": 0.022670458795535774,
+        "Process temperature [K]": 0.019276713901797683,
+        "Rotational speed [rpm]": 1.0,
+        "Torque [Nm]": -0.8750270862996037,
+        "Tool wear [min]": 0.00022308484018726584
+      },
+      "Torque [Nm]": {
+        "Air temperature [K]": -0.013777823050932982,
+        "Process temperature [K]": -0.01406061311689268,
+        "Rotational speed [rpm]": -0.8750270862996037,
+        "Torque [Nm]": 1.0,
+        "Tool wear [min]": -0.003092781440768214
+      },
+      "Tool wear [min]": {
+        "Air temperature [K]": 0.013852827663160141,
+        "Process temperature [K]": 0.013487517120005912,
+        "Rotational speed [rpm]": 0.00022308484018726584,
+        "Torque [Nm]": -0.003092781440768214,
+        "Tool wear [min]": 1.0
+      }
+    },
+    "pointwise_relationship_correlation": {
+      "temperature_difference_k": {
+        "temperature_difference_k": 1.0,
+        "estimated_mechanical_power_w": 0.006693999214865078,
+        "Tool wear [min]": -0.007688937875154038,
+        "Torque [Nm]": 0.006689680107745264
+      },
+      "estimated_mechanical_power_w": {
+        "temperature_difference_k": 0.006693999214865078,
+        "estimated_mechanical_power_w": 1.0,
+        "Tool wear [min]": -0.0031933205768293824,
+        "Torque [Nm]": 0.9788282708982213
+      },
+      "Tool wear [min]": {
+        "temperature_difference_k": -0.007688937875154038,
+        "estimated_mechanical_power_w": -0.0031933205768293824,
+        "Tool wear [min]": 1.0,
+        "Torque [Nm]": -0.0030927814407682125
+      },
+      "Torque [Nm]": {
+        "temperature_difference_k": 0.006689680107745264,
+        "estimated_mechanical_power_w": 0.9788282708982213,
+        "Tool wear [min]": -0.0030927814407682125,
+        "Torque [Nm]": 1.0
+      }
+    },
+    "failure_modes_by_type": [
+      {
+        "product_type": "H",
+        "label": "TWF",
+        "row_count": 1003,
+        "positive_count": 7,
+        "positive_rate": 0.006979062811565304
+      },
+      {
+        "product_type": "H",
+        "label": "HDF",
+        "row_count": 1003,
+        "positive_count": 8,
+        "positive_rate": 0.007976071784646061
+      },
+      {
+        "product_type": "H",
+        "label": "PWF",
+        "row_count": 1003,
+        "positive_count": 5,
+        "positive_rate": 0.004985044865403789
+      },
+      {
+        "product_type": "H",
+        "label": "OSF",
+        "row_count": 1003,
+        "positive_count": 2,
+        "positive_rate": 0.0019940179461615153
+      },
+      {
+        "product_type": "H",
+        "label": "RNF",
+        "row_count": 1003,
+        "positive_count": 4,
+        "positive_rate": 0.003988035892323031
+      },
+      {
+        "product_type": "L",
+        "label": "TWF",
+        "row_count": 6000,
+        "positive_count": 25,
+        "positive_rate": 0.004166666666666667
+      },
+      {
+        "product_type": "L",
+        "label": "HDF",
+        "row_count": 6000,
+        "positive_count": 76,
+        "positive_rate": 0.012666666666666666
+      },
+      {
+        "product_type": "L",
+        "label": "PWF",
+        "row_count": 6000,
+        "positive_count": 59,
+        "positive_rate": 0.009833333333333333
+      },
+      {
+        "product_type": "L",
+        "label": "OSF",
+        "row_count": 6000,
+        "positive_count": 87,
+        "positive_rate": 0.0145
+      },
+      {
+        "product_type": "L",
+        "label": "RNF",
+        "row_count": 6000,
+        "positive_count": 13,
+        "positive_rate": 0.0021666666666666666
+      },
+      {
+        "product_type": "M",
+        "label": "TWF",
+        "row_count": 2997,
+        "positive_count": 14,
+        "positive_rate": 0.004671338004671338
+      },
+      {
+        "product_type": "M",
+        "label": "HDF",
+        "row_count": 2997,
+        "positive_count": 31,
+        "positive_rate": 0.010343677010343676
+      },
+      {
+        "product_type": "M",
+        "label": "PWF",
+        "row_count": 2997,
+        "positive_count": 31,
+        "positive_rate": 0.010343677010343676
+      },
+      {
+        "product_type": "M",
+        "label": "OSF",
+        "row_count": 2997,
+        "positive_count": 9,
+        "positive_rate": 0.003003003003003003
+      },
+      {
+        "product_type": "M",
+        "label": "RNF",
+        "row_count": 2997,
+        "positive_count": 2,
+        "positive_rate": 0.000667334000667334
+      }
+    ],
+    "derived_feature_formulas": {
+      "temperature_difference_k": "Process temperature [K] - Air temperature [K]",
+      "estimated_mechanical_power_w": "Torque [Nm] * Rotational speed [rpm] * 2 * pi / 60"
+    }
+  }
+}

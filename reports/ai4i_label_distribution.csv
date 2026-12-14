@@ -1,0 +1,7 @@
+label,zero_count,one_count,valid_count,missing_count,invalid_count,negative_rate,positive_rate
+Machine failure,9661,339,10000,0,0,0.9661,0.0339
+TWF,9954,46,10000,0,0,0.9954,0.0046
+HDF,9885,115,10000,0,0,0.9885,0.0115
+PWF,9905,95,10000,0,0,0.9905,0.0095
+OSF,9902,98,10000,0,0,0.9902,0.0098
+RNF,9981,19,10000,0,0,0.9981,0.0019

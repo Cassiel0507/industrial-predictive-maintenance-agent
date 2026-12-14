@@ -1,0 +1,207 @@
+{
+  "dataset_version": "1.0",
+  "judgment_source": "manual_synthetic_sop_review",
+  "notes": "Twenty manually curated document-level relevance judgments grounded in the ten fictional SOPs under documents/sop/. The corpus and its project-specific ERR-* codes are synthetic; judgments are not industrial ground truth, do not assert AI4I failure labels as causes, and must not be used as real maintenance instructions.",
+  "cases": [
+    {
+      "case_id": "thermal-spindle-alarm",
+      "scenario": "A spindle thermal warning is displayed and the temperature reading is rising during an observed operating condition.",
+      "relevant_document_ids": ["SOP-001"],
+      "relevant_fault_codes": ["ERR-101"],
+      "expected_evidence_topics": ["spindle temperature", "thermal warning", "rising trend", "alarm text"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure"],
+      "expected_work_order_requirements": ["Report the temperature and alarm as observations, not proof of bearing damage.", "Do not invent temperature limits; require qualified review and human approval."],
+      "relevance_notes": "SOP-001 directly covers spindle thermal alarms, recording readings and alarm context, and explicitly states that temperature alone does not distinguish mechanical causes."
+    },
+    {
+      "case_id": "thermal-change-cooling-indication",
+      "scenario": "A process-temperature change is reported together with a low-coolant-flow indication; neither observation has been independently diagnosed.",
+      "relevant_document_ids": ["SOP-001", "SOP-007"],
+      "relevant_fault_codes": ["ERR-101", "ERR-701"],
+      "expected_evidence_topics": ["cooling indicators", "process temperature", "comparable operating state", "flow warning"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Escalation Conditions"],
+      "expected_work_order_requirements": ["Keep reduced flow as an observation and a possible cooling-system concern, not a confirmed blockage.", "Do not prescribe universal temperature or flow limits."],
+      "relevance_notes": "SOP-001 describes thermal-context review while SOP-007 directly addresses cooling status and warns that temperature plus a flow warning is not proof of a blocked filter."
+    },
+    {
+      "case_id": "temperature-channel-questionable",
+      "scenario": "A temperature display appears frozen or implausible while a thermal alert is active.",
+      "relevant_document_ids": ["SOP-001", "SOP-009"],
+      "relevant_fault_codes": ["ERR-101", "ERR-503"],
+      "expected_evidence_topics": ["sensor placement", "scaling", "frozen readings", "signal plausibility"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Recommended Corrective Actions"],
+      "expected_work_order_requirements": ["Mark the reading as unverified until its channel and units are checked.", "Do not substitute invented values or claim that the sensor itself has failed."],
+      "relevance_notes": "SOP-001 identifies sensor placement and scaling as alternative explanations; SOP-009 gives explicit checks for frozen, mis-scaled, or implausible channels."
+    },
+    {
+      "case_id": "spindle-heat-and-drive-alarm",
+      "scenario": "A thermal indication and a native motor-drive alarm are both reported, with no confirmed relationship between them.",
+      "relevant_document_ids": ["SOP-001", "SOP-008"],
+      "relevant_fault_codes": ["ERR-101", "ERR-402"],
+      "expected_evidence_topics": ["drive alarms", "load context", "thermal trend", "native alarm text"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Escalation Conditions"],
+      "expected_work_order_requirements": ["Preserve the actual machine alarm rather than substituting a simulated code.", "Keep electrical inspection with qualified personnel."],
+      "relevance_notes": "SOP-001 discusses electrical or drive-related heating as a possible category; SOP-008 covers native motor-drive alarms and qualified electrical escalation."
+    },
+    {
+      "case_id": "new-rotating-assembly-vibration",
+      "scenario": "An operator reports a new vibration alarm on a rotating assembly, without a validated trend or diagnosis.",
+      "relevant_document_ids": ["SOP-002"],
+      "relevant_fault_codes": ["ERR-204"],
+      "expected_evidence_topics": ["vibration alarm", "sensor location", "operating speed", "comparable conditions"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Escalation Conditions"],
+      "expected_work_order_requirements": ["Describe vibration as reported or measured, not as proof of bearing damage.", "Do not touch rotating equipment or remove guards."],
+      "relevance_notes": "SOP-002 is the direct guide for reported vibration, captures measurement context, and prohibits diagnosis from a single peak or uncontextualized observation."
+    },
+    {
+      "case_id": "vibration-with-rpm-fluctuation",
+      "scenario": "A vibration report coincides with displayed RPM fluctuation during a changing load condition.",
+      "relevant_document_ids": ["SOP-002", "SOP-003"],
+      "relevant_fault_codes": ["ERR-204", "ERR-305"],
+      "expected_evidence_topics": ["RPM fluctuation", "load context", "commanded and measured speed", "frequency content"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure"],
+      "expected_work_order_requirements": ["Treat coincident vibration and speed change as investigation clues, not causation.", "Compare measurements only under documented comparable conditions."],
+      "relevance_notes": "SOP-002 explains vibration comparisons and frequency-analysis limits; SOP-003 requires separate commanded/measured RPM and process context."
+    },
+    {
+      "case_id": "vibration-signal-quality",
+      "scenario": "A vibration monitor reports an abrupt change, but its sensor mounting and signal quality have not been verified.",
+      "relevant_document_ids": ["SOP-002", "SOP-009"],
+      "relevant_fault_codes": ["ERR-204", "ERR-503"],
+      "expected_evidence_topics": ["sensor mount", "signal noise", "measurement method", "calibration"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Verification After Maintenance"],
+      "expected_work_order_requirements": ["Check signal provenance and measurement context before interpreting the change.", "Do not claim a mechanical defect from a questionable signal."],
+      "relevance_notes": "SOP-002 identifies sensor mount and measurement artifacts as alternative explanations; SOP-009 covers signal plausibility and qualified sensor checks."
+    },
+    {
+      "case_id": "rpm-dip-and-torque-change",
+      "scenario": "A speed dip is displayed while a torque or load value changes during a process operation.",
+      "relevant_document_ids": ["SOP-003", "SOP-004"],
+      "relevant_fault_codes": ["ERR-305", "ERR-306"],
+      "expected_evidence_topics": ["speed dip", "torque indication", "process phase", "mechanical load"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Possible Causes"],
+      "expected_work_order_requirements": ["Do not infer a jam or binding from torque and RPM alone.", "Record value sources and compare with the authorized process reference."],
+      "relevance_notes": "SOP-003 covers RPM changes under load; SOP-004 covers torque, load, and the limits of interpreting an estimated power value."
+    },
+    {
+      "case_id": "command-feedback-disagreement",
+      "scenario": "The displayed motor speed does not appear to match the commanded speed, and the speed-feedback channel may be intermittent.",
+      "relevant_document_ids": ["SOP-003", "SOP-008", "SOP-009"],
+      "relevant_fault_codes": ["ERR-305", "ERR-402", "ERR-503"],
+      "expected_evidence_topics": ["command-feedback relationship", "drive alarms", "encoder", "signal quality"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Escalation Conditions"],
+      "expected_work_order_requirements": ["Keep drive, motor, and feedback causes unverified pending qualified checks.", "Do not change drive parameters as a diagnostic experiment."],
+      "relevance_notes": "SOP-003 directly addresses command-feedback disagreement; SOP-008 gives drive escalation boundaries; SOP-009 covers feedback signal and channel quality."
+    },
+    {
+      "case_id": "unexpected-torque-load",
+      "scenario": "A torque or load alarm occurs with unexpected process resistance, but the measurement source and process context need review.",
+      "relevant_document_ids": ["SOP-004"],
+      "relevant_fault_codes": ["ERR-306"],
+      "expected_evidence_topics": ["torque alarm", "measurement source", "approved process reference", "mechanical resistance"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Recommended Corrective Actions"],
+      "expected_work_order_requirements": ["Separate measured, estimated, and inferred load information.", "Do not recommend an improvised feed, speed, or overload-protection change."],
+      "relevance_notes": "SOP-004 is directly about excessive torque and requires recording the source of each value, checking authorized setup, and safe escalation."
+    },
+    {
+      "case_id": "tool-wear-and-load-context",
+      "scenario": "A reported tool-wear concern coincides with changed torque and reduced finish quality in a comparable operation.",
+      "relevant_document_ids": ["SOP-004", "SOP-005"],
+      "relevant_fault_codes": ["ERR-306", "ERR-410"],
+      "expected_evidence_topics": ["tool identity", "quality observations", "torque or load", "comparable process"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Verification After Maintenance"],
+      "expected_work_order_requirements": ["Do not treat a dataset tool-wear value as tool history or remaining life.", "Require authorized tooling criteria and quality review before replacement."],
+      "relevance_notes": "SOP-005 covers tool condition, identity, quality, and replacement criteria; SOP-004 supplies the related torque/load context without asserting cause."
+    },
+    {
+      "case_id": "derived-power-input-quality",
+      "scenario": "An estimated mechanical-power value seems inconsistent because its RPM and torque inputs may not represent the same interval.",
+      "relevant_document_ids": ["SOP-004", "SOP-009"],
+      "relevant_fault_codes": ["ERR-306", "ERR-503"],
+      "expected_evidence_topics": ["estimated mechanical power", "synchronized measurements", "units", "stale signal"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure"],
+      "expected_work_order_requirements": ["Label estimated power as derived rather than directly measured.", "Verify units, scaling, and input timing before interpreting it."],
+      "relevance_notes": "SOP-004 explains the derived-power calculation and its assumptions; SOP-009 covers stale, mis-scaled, or misaligned channels."
+    },
+    {
+      "case_id": "tool-wear-quality-concern",
+      "scenario": "A quality concern is reported alongside a tool-wear reading, but no physical inspection or tool history is supplied.",
+      "relevant_document_ids": ["SOP-005"],
+      "relevant_fault_codes": ["ERR-410"],
+      "expected_evidence_topics": ["tool wear", "tool identifier", "quality results", "replacement criteria"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Escalation Conditions"],
+      "expected_work_order_requirements": ["Do not infer the age or remaining life of a physical tool from one dataset row.", "Escalate product disposition through the quality process."],
+      "relevance_notes": "SOP-005 explicitly distinguishes point-wise AI4I Tool wear [min] from an identified tool's usage history and requires approved quality criteria."
+    },
+    {
+      "case_id": "tool-identity-record-mismatch",
+      "scenario": "The displayed tool identity and the approved tooling record do not agree, while reported quality results are under review.",
+      "relevant_document_ids": ["SOP-005", "SOP-009"],
+      "relevant_fault_codes": ["ERR-410", "ERR-503"],
+      "expected_evidence_topics": ["tool identity", "traceability", "channel mapping", "quality record"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Recommended Corrective Actions"],
+      "expected_work_order_requirements": ["Treat identity mismatch as a traceability issue until verified.", "Do not authorize tool replacement or product release from the mismatch alone."],
+      "relevance_notes": "SOP-005 describes tool identity and traceability checks; SOP-009 covers misidentified channels and data mapping."
+    },
+    {
+      "case_id": "hydraulic-pressure-instability",
+      "scenario": "A hydraulic pressure display varies during a nominally comparable cycle, with no confirmed leak or component fault.",
+      "relevant_document_ids": ["SOP-006"],
+      "relevant_fault_codes": ["ERR-601"],
+      "expected_evidence_topics": ["pressure channel", "measurement location", "operating phase", "stored energy"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Escalation Conditions"],
+      "expected_work_order_requirements": ["Do not claim that pressure variation proves a leak or failed pump.", "Keep inspection of pressurized equipment with qualified personnel and site isolation."],
+      "relevance_notes": "SOP-006 directly covers pressure alarms and context while warning against touching, adjusting, or opening a pressurized circuit."
+    },
+    {
+      "case_id": "hydraulic-leak-and-uncertain-subsystem",
+      "scenario": "A possible fluid trace and unexpected actuator movement are reported, but the subsystem and stored-energy state need qualified assessment.",
+      "relevant_document_ids": ["SOP-006", "SOP-010"],
+      "relevant_fault_codes": ["ERR-601", "ERR-900"],
+      "expected_evidence_topics": ["fluid trace", "unexpected movement", "safe state", "evidence preservation"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Escalation Conditions"],
+      "expected_work_order_requirements": ["Prioritize safe escalation and keep clear of suspected pressurized leaks.", "Do not identify a hydraulic root cause without inspection evidence."],
+      "relevance_notes": "SOP-006 addresses suspected leaks and stored pressure; SOP-010 provides cross-system triage and requires observations to remain distinct from interpretations."
+    },
+    {
+      "case_id": "cooling-flow-warning",
+      "scenario": "A low-flow cooling alarm is active while a process-temperature change is observed; no circuit inspection has been completed.",
+      "relevant_document_ids": ["SOP-007"],
+      "relevant_fault_codes": ["ERR-701"],
+      "expected_evidence_topics": ["coolant flow", "heat exchanger", "alarm sequence", "ambient context"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Verification After Maintenance"],
+      "expected_work_order_requirements": ["Treat the flow warning and temperature change as evidence for investigation, not proof of a blocked filter.", "Do not open or adjust the cooling circuit without the actual approved procedure."],
+      "relevance_notes": "SOP-007 directly covers cooling-flow, heat-exchanger, and temperature indicators and prohibits unsupported limits or unsafe circuit access."
+    },
+    {
+      "case_id": "drive-trip-with-load-and-heat",
+      "scenario": "A native drive trip follows an observed load change and a temperature warning; the sequence is not yet a diagnosis.",
+      "relevant_document_ids": ["SOP-004", "SOP-007", "SOP-008"],
+      "relevant_fault_codes": ["ERR-306", "ERR-701", "ERR-402"],
+      "expected_evidence_topics": ["native drive alarm", "event sequence", "load context", "cooling status"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Escalation Conditions"],
+      "expected_work_order_requirements": ["Preserve original alarms and event order without declaring a causal chain.", "Do not restart repeatedly or bypass protection."],
+      "relevance_notes": "SOP-008 covers native drive alarms and event order; SOP-004 and SOP-007 cover load and cooling as possible contributors, not established causes."
+    },
+    {
+      "case_id": "frozen-or-missing-sensor-channel",
+      "scenario": "A sensor channel is missing or remains constant despite a reported change in operating state.",
+      "relevant_document_ids": ["SOP-009"],
+      "relevant_fault_codes": ["ERR-503"],
+      "expected_evidence_topics": ["missing values", "constant readings", "units and scaling", "raw values"],
+      "expected_sections": ["Symptoms and Detection", "Troubleshooting Procedure", "Verification After Maintenance"],
+      "expected_work_order_requirements": ["Mark affected values unverified and preserve the original indication.", "Do not silently impute a plausible value or diagnose a component from the dropout."],
+      "relevance_notes": "SOP-009 directly describes missing, frozen, and stale signals and outlines source, unit, mapping, and verification checks."
+    },
+    {
+      "case_id": "multiple-symptoms-unknown-subsystem",
+      "scenario": "A maintenance report contains thermal, speed, and signal-quality concerns without a clear subsystem or confirmed cause.",
+      "relevant_document_ids": ["SOP-001", "SOP-003", "SOP-007", "SOP-009", "SOP-010"],
+      "relevant_fault_codes": ["ERR-101", "ERR-305", "ERR-701", "ERR-503", "ERR-900"],
+      "expected_evidence_topics": ["separating observations from interpretations", "data quality", "subsystem triage", "escalation"],
+      "expected_sections": ["Purpose and Scope", "Troubleshooting Procedure", "Escalation Conditions"],
+      "expected_work_order_requirements": ["Keep several subsystem hypotheses open and label them unverified.", "Use only source-backed observations and require qualified human review."],
+      "relevance_notes": "SOP-010 is the multi-symptom entry point and links thermal, speed, cooling, and sensor topics to the specialized references without declaring a cause."
+    }
+  ]
+}

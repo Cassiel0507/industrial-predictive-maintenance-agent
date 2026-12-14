@@ -1,0 +1,2 @@
+"""Industrial predictive maintenance application."""
+

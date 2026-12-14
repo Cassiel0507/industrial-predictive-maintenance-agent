@@ -1,0 +1,4 @@
+UDI,Product ID,Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Machine failure,TWF,HDF,PWF,OSF,RNF
+900001,SYN0001,L,298.1,308.6,1551,42.8,0,0,0,0,0,0,0
+900002,SYN0002,M,300.0,310.2,1400,50.0,12,1,1,0,1,0,0
+900003,SYN0003,H,297.5,307.8,1600,38.5,25,1,0,1,0,1,0
