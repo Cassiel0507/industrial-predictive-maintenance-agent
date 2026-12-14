@@ -67,6 +67,11 @@ def _write_results(
     source_data: pd.DataFrame,
     input_path: Path,
     output_directory: Path,
+    *,
+    provenance_note: str = (
+        "Generated from the local dataset only; no external API or cloud service "
+        "was used."
+    ),
 ) -> None:
     output_directory.mkdir(parents=True, exist_ok=True)
     model_path = output_directory / "machine_failure_pipeline.joblib"
@@ -98,7 +103,13 @@ def _write_results(
         metadata_file.write("\n")
 
     generated_charts = _save_charts(result, output_directory / "charts")
-    report = _markdown_report(result, source_data, input_path, generated_charts)
+    report = _markdown_report(
+        result,
+        source_data,
+        input_path,
+        generated_charts,
+        provenance_note=provenance_note,
+    )
     (output_directory / "model_evaluation.md").write_text(
         report + "\n", encoding="utf-8"
     )
@@ -193,6 +204,11 @@ def _markdown_report(
     source_data: pd.DataFrame,
     input_path: Path,
     generated_charts: list[str],
+    *,
+    provenance_note: str = (
+        "Generated from the local dataset only; no external API or cloud service "
+        "was used."
+    ),
 ) -> str:
     fold_table = _markdown_table(_fold_metrics_frame(result))
     comparison_table = _markdown_table(result.comparison)
@@ -271,7 +287,7 @@ threshold selection. The fitted preprocessing-and-model pipeline is saved as
 
 {chr(10).join(f"- `{chart}`" for chart in generated_charts)}
 
-Generated from the local dataset only; no external API or cloud service was used.
+{provenance_note}
 """
 
 

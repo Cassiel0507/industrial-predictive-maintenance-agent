@@ -3,8 +3,8 @@
 An industrial AI portfolio application scaffold using AI4I 2020, Snowflake/dbt,
 machine learning, document retrieval, agents, and Azure services. The repository
 contains an offline-first implementation of its data engineering, machine-learning,
-and local SOP document-processing foundations. It does not claim that a live
-Snowflake integration has been configured or verified.
+and local SOP document-processing foundations. Snowflake + dbt training was
+validated on 2026-12-14; the warehouse is not currently available.
 
 The agent workflow and its contracts are documented in
 [agent architecture](docs/architecture/agent_architecture.md) and
@@ -25,8 +25,9 @@ test metrics do not establish generalization to industrial production.
 
 The binary target is `Machine failure`. The
 [download script](scripts/download_ai4i_dataset.py) obtains the dataset, and the
-[training script](scripts/train_ai4i_model.py) produces the Random Forest model
-artifact at `reports/ml/machine_failure_pipeline.joblib`. Training uses an 85%
+[training script](scripts/train_ai4i_model.py) produces the selected machine-failure
+classification model artifact at `reports/ml/machine_failure_pipeline.joblib`.
+Training uses an 85%
 development / 15% holdout split, five-fold stratified cross-validation, and
 out-of-fold (OOF) threshold selection on the development data. See the
 [model evaluation](reports/ml/model_evaluation.md) for details.
@@ -48,13 +49,14 @@ proof of a physical fault or root cause, and its work order requires human appro
 ## Data engineering
 
 The flow is **AI4I CSV → Python validation and column mapping → Snowflake
-`RAW_SENSOR_DATA` → dbt `stg_sensor_cleaned` → dbt `mart_machine_features`**.
+`INDUSTRIAL_MAINTENANCE.RAW.RAW_SENSOR_DATA` → dbt
+`STAGING.STG_SENSOR_CLEANED` → dbt `MART.MART_MACHINE_FEATURES`**.
 `load_ai4i_csv()` validates locally. The separate
-`load_ai4i_csv_to_snowflake()` entry point connects only when explicitly called and
-appends to an already-created raw table. It fails on invalid CSV rows, failed loads,
-or a connector-reported row-count mismatch; it does not silently skip records. Loads
-are append-only, not deduplicated across separate runs; dbt's UDI uniqueness test
-surfaces duplicates already present in the raw table.
+`scripts/load_ai4i_to_snowflake.py` entry point reuses the validated append-only
+loader. Before writing, it rejects the entire load if any input UDI already exists
+in RAW; it does not skip, merge, overwrite, or clean rows. The preflight is not a
+concurrency lock, and partial loads require manual reconciliation. Failed loads and
+connector-reported row-count mismatches are surfaced.
 
 | AI4I CSV column | Snowflake column |
 | --- | --- |
@@ -69,14 +71,19 @@ surfaces duplicates already present in the raw table.
 | `Machine failure` | `machine_failure` |
 | `TWF`, `HDF`, `PWF`, `OSF`, `RNF` | `twf`, `hdf`, `pwf`, `osf`, `rnf` |
 
-`dbt_project/setup/raw_sensor_data.sql` is a manual table-creation script;
-`dbt_project/profiles.yml.example` is a credential-free-by-default template, with
-environment-variable references, to copy to `~/.dbt/profiles.yml`. The dbt staging
-model casts values without filtering rows; invalid casts become `NULL` and are
-surfaced by tests. The mart adds only point-wise temperature difference and estimated
-mechanical power. Sensor values and product type are candidate model inputs;
-`machine_failure` and the five failure-mode labels remain output targets. No
-classification strategy is assumed and no temporal features are created.
+`dbt_project/setup/raw_sensor_data.sql` creates the fully-qualified RAW table.
+`dbt_project/profiles.yml.example` uses environment variables and can be copied to
+`~/.dbt/profiles.yml`. The dbt staging model casts values without filtering rows;
+invalid casts become `NULL` and are surfaced by tests. The mart adds only point-wise
+temperature difference and estimated mechanical power. The separate local
+Snowflake-training entry point reads MART's existing feature values directly and
+uses the same model workflow as CSV training.
+
+On 2026-12-14, the Snowflake path was validated with 10,000 rows, 22/22 STAGING
+tests, 2/2 MART tests, and one passing read-only integration test. Random Forest
+was selected from the MART data, with 92.25% holdout Average Precision on the
+synthetic AI4I benchmark. See the [Snowflake training pipeline guide](docs/training_pipeline_snowflake.md)
+for the workflow, results, and limitations.
 
 ## Dataset and limitations
 
@@ -439,28 +446,60 @@ ruff check .
 ```
 
 Set the `SNOWFLAKE_*` variables in your runtime environment (see `.env.example`);
-never commit a populated `.env` or `profiles.yml`. For warehouse/dbt work, install
-`python -m pip install -e ".[warehouse]"`, create the configured database/schema and
-small warehouse, then run `dbt_project/setup/raw_sensor_data.sql` manually in that
-schema. Copy the dbt profile example to `~/.dbt/profiles.yml`. It shows password
+never commit a populated `.env` or `profiles.yml`. Required settings are
+`SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER`, `SNOWFLAKE_WAREHOUSE`,
+`SNOWFLAKE_DATABASE=INDUSTRIAL_MAINTENANCE`, and `SNOWFLAKE_SCHEMA=RAW`, plus
+`SNOWFLAKE_PASSWORD` or `SNOWFLAKE_AUTHENTICATOR`. The example dbt profile also
+requires `SNOWFLAKE_ROLE`, although it is optional for the Python connector.
+Use an existing or self-configured Snowflake warehouse and configure a suitable
+auto-suspend to limit idle compute costs. The 2026-12-14 validation used a
+60-second auto-suspend. Install the local
+dependencies with `.\.venv\Scripts\python.exe -m pip install -e ".[warehouse,ml,analysis]"`.
+
+Copy the dbt profile example to `~/.dbt/profiles.yml`. It shows password
 authentication; for authenticator-only login, set `SNOWFLAKE_AUTHENTICATOR` and
-remove the profile's `password` entry. From `dbt_project/` run:
+remove the profile's `password` entry. Create the RAW table by running
+`dbt_project/setup/raw_sensor_data.sql` in Snowflake. From the project root, load
+`.env` into the current PowerShell process without displaying its values, then load
+the CSV and run dbt in the same PowerShell session:
 
 ```powershell
-dbt debug
-dbt run
-dbt test
+$dotenvJson = & .\.venv\Scripts\python.exe -c "import json; from dotenv import dotenv_values; print(json.dumps({k: v for k, v in dotenv_values('.env').items() if v is not None}))"
+if ($LASTEXITCODE -ne 0) { throw "Failed to load .env" }
+$dotenvValues = $dotenvJson | ConvertFrom-Json -ErrorAction Stop
+$dotenvValues.PSObject.Properties | ForEach-Object {
+    [Environment]::SetEnvironmentVariable($_.Name, [string]$_.Value, 'Process')
+}
+Remove-Variable dotenvJson, dotenvValues
+
+.\.venv\Scripts\python.exe scripts\load_ai4i_to_snowflake.py --input data\raw\ai4i2020.csv
+.\.venv\Scripts\dbt.exe debug --project-dir dbt_project
+.\.venv\Scripts\dbt.exe run --project-dir dbt_project --select stg_sensor_cleaned
+.\.venv\Scripts\dbt.exe test --project-dir dbt_project --select stg_sensor_cleaned
+.\.venv\Scripts\dbt.exe run --project-dir dbt_project --select mart_machine_features
+.\.venv\Scripts\dbt.exe test --project-dir dbt_project --select mart_machine_features
 ```
 
-Snowflake compute can incur costs. Use a small warehouse, enable auto-suspend, and
-manually suspend it when finished. Local unit tests use deterministic fixtures and
-never contact Snowflake. The live integration test is opt-in:
+The dbt profile keeps the RAW source in its target schema and configures dbt models
+to materialize in exactly `STAGING` and `MART`. Before training, verify row counts,
+distinct/non-null/unique UDI, machine-failure class counts, and UDI-set equality
+between the local CSV and all three warehouse layers. Compare source sensor values
+between CSV, RAW, and STAGING; compare MART base features and both derived features
+against the CSV joined by UDI. The opt-in integration test performs these read-only
+checks:
 
 ```powershell
 $env:RUN_SNOWFLAKE_INTEGRATION_TESTS = "true"
-python -m pytest -m integration tests/integration
+.\.venv\Scripts\python.exe -m pytest -m integration tests/integration/test_snowflake_training_data.py
 ```
 
-No completed real Snowflake + dbt integration test result is documented. No SQL,
-cloud resource, or external API call is needed for unit tests. Install optional
-dependencies only for the workflows that require them.
+Train locally from the dbt MART relation and save the artifact and reports in
+`reports/ml/snowflake/`, separate from the existing CSV output:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\train_ai4i_snowflake_model.py
+```
+
+The integration test is excluded from normal offline pytest and never modifies or
+cleans up Snowflake data. The historical validation results do not imply that the
+closed Snowflake environment is currently available.

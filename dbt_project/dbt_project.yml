@@ -12,3 +12,10 @@ snapshot-paths: ["snapshots"]
 clean-targets:
   - "target"
   - "dbt_packages"
+
+models:
+  industrial_maintenance:
+    staging:
+      +schema: STAGING
+    marts:
+      +schema: MART

@@ -1,6 +1,6 @@
 -- Run manually in the intended Snowflake database and schema before ingestion.
 -- No machine identifier or timestamp is fabricated.
-CREATE TABLE IF NOT EXISTS RAW_SENSOR_DATA (
+CREATE TABLE IF NOT EXISTS INDUSTRIAL_MAINTENANCE.RAW.RAW_SENSOR_DATA (
     UDI NUMBER(38, 0),
     PRODUCT_ID VARCHAR,
     PRODUCT_TYPE VARCHAR,

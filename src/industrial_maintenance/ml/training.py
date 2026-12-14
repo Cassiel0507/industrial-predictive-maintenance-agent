@@ -23,6 +23,7 @@ from industrial_maintenance.ml.dataset import (
     FEATURE_NAMES,
     NUMERIC_FEATURES,
     RANDOM_STATE,
+    TARGET_NAME,
     DevelopmentTestSplit,
     build_feature_matrix,
     class_counts,
@@ -262,6 +263,58 @@ def run_training_workflow(
 ) -> TrainingWorkflowResult:
     """Split once, cross-validate development data, select, then test exactly once."""
     features, target = build_feature_matrix(data)
+    return _run_training_workflow(features, target, model_names, thresholds)
+
+
+def run_training_workflow_from_prepared_features(
+    data: pd.DataFrame,
+    *,
+    model_names: tuple[str, ...] = MODEL_NAMES,
+    thresholds: tuple[float, ...] = DEFAULT_THRESHOLDS,
+) -> TrainingWorkflowResult:
+    """Train from ordered, precomputed features without recalculating their values."""
+    expected_columns = (*FEATURE_NAMES, TARGET_NAME)
+    if tuple(data.columns) != expected_columns:
+        raise ValueError(
+            "Prepared data columns must exactly match the expected feature order "
+            "followed by the target: "
+            + ", ".join(expected_columns)
+        )
+    if data.empty:
+        raise ValueError("Prepared training data must contain at least one row.")
+
+    features = data.loc[:, FEATURE_NAMES].copy()
+    if features["product_type"].isna().any():
+        raise ValueError("Prepared product_type values must not be null.")
+
+    numeric_features = features.loc[:, NUMERIC_FEATURES].apply(
+        pd.to_numeric, errors="raise"
+    )
+    if numeric_features.isna().any().any():
+        raise ValueError("Prepared numeric features must not contain null values.")
+    if not np.isfinite(numeric_features.to_numpy(dtype=float)).all():
+        raise ValueError("Prepared numeric features must contain only finite values.")
+    for column in NUMERIC_FEATURES:
+        features[column] = numeric_features[column]
+
+    target_values = pd.to_numeric(data[TARGET_NAME], errors="raise")
+    if target_values.isna().any() or not target_values.isin((0, 1)).all():
+        raise ValueError(
+            f"{TARGET_NAME} must contain only non-null binary values 0 or 1."
+        )
+    target = target_values.astype("int64").rename(TARGET_NAME)
+    if target.nunique() != 2:
+        raise ValueError("Prepared training data must contain both target classes.")
+
+    return _run_training_workflow(features, target, model_names, thresholds)
+
+
+def _run_training_workflow(
+    features: pd.DataFrame,
+    target: pd.Series,
+    model_names: tuple[str, ...],
+    thresholds: tuple[float, ...],
+) -> TrainingWorkflowResult:
     split = stratified_development_test_split(features, target)
     model_results = cross_validate_models(
         split.X_development,

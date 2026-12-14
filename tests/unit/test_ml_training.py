@@ -5,12 +5,15 @@ import sys
 from types import ModuleType
 from typing import Any
 
+import joblib
 import numpy as np
 import pandas as pd
+import pytest
 from sklearn.dummy import DummyClassifier
 
 from industrial_maintenance.ml.dataset import (
     FEATURE_NAMES,
+    TARGET_NAME,
     build_feature_matrix,
     class_counts,
 )
@@ -19,6 +22,7 @@ from industrial_maintenance.ml.training import (
     cross_validate_models,
     load_model_artifact,
     run_training_workflow,
+    run_training_workflow_from_prepared_features,
     save_model_artifact,
     select_model_by_cross_validation,
 )
@@ -153,6 +157,7 @@ def test_stratified_cv_selects_then_evaluates_untouched_test_once(
     )
     loaded_artifact = load_model_artifact(artifact_path)
     assert loaded_artifact.threshold == result.selected_threshold
+    assert joblib.load(artifact_path)["artifact_version"] == 1
     np.testing.assert_allclose(
         loaded_artifact.predict_proba(result.split.X_test),
         result.final_pipeline.predict_proba(result.split.X_test),
@@ -164,3 +169,82 @@ def test_stratified_cv_selects_then_evaluates_untouched_test_once(
             >= result.selected_threshold
         ).astype(int),
     )
+
+
+def test_prepared_feature_workflow_preserves_values_without_rebuilding(
+    monkeypatch,
+) -> None:
+    source_data = _sample_ai4i_data()
+    features, target = build_feature_matrix(source_data)
+    prepared_data = features.copy()
+    prepared_data[TARGET_NAME] = target
+
+    def reject_feature_rebuild(_data: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
+        raise AssertionError("Prepared features must not be recalculated.")
+
+    monkeypatch.setattr(
+        "industrial_maintenance.ml.training.build_feature_matrix",
+        reject_feature_rebuild,
+    )
+    result = run_training_workflow_from_prepared_features(
+        prepared_data,
+        model_names=("dummy_classifier", "logistic_regression"),
+    )
+
+    split_features = pd.concat(
+        [result.split.X_development, result.split.X_test]
+    ).sort_index()
+    pd.testing.assert_frame_equal(split_features, features)
+    assert result.split.y_development.name == TARGET_NAME
+
+
+def test_prepared_feature_workflow_rejects_wrong_column_order() -> None:
+    features, target = build_feature_matrix(_sample_ai4i_data())
+    prepared_data = features.copy()
+    prepared_data[TARGET_NAME] = target
+    wrong_order = prepared_data.loc[
+        :, [*reversed(FEATURE_NAMES), TARGET_NAME]
+    ]
+
+    with pytest.raises(ValueError, match="exactly match the expected feature order"):
+        run_training_workflow_from_prepared_features(wrong_order)
+
+
+def test_prepared_feature_workflow_requires_target_and_nonempty_data() -> None:
+    features, target = build_feature_matrix(_sample_ai4i_data())
+    prepared_data = features.copy()
+    prepared_data[TARGET_NAME] = target
+
+    with pytest.raises(ValueError, match="expected feature order"):
+        run_training_workflow_from_prepared_features(
+            prepared_data.drop(columns=TARGET_NAME)
+        )
+    with pytest.raises(ValueError, match="at least one row"):
+        run_training_workflow_from_prepared_features(prepared_data.iloc[0:0])
+
+
+@pytest.mark.parametrize("invalid_value", [np.nan, np.inf, -np.inf])
+def test_prepared_feature_workflow_rejects_non_finite_numeric_features(
+    invalid_value: float,
+) -> None:
+    features, target = build_feature_matrix(_sample_ai4i_data())
+    prepared_data = features.copy()
+    prepared_data[TARGET_NAME] = target
+    prepared_data.loc[0, "temperature_difference_k"] = invalid_value
+
+    with pytest.raises(ValueError, match="numeric features"):
+        run_training_workflow_from_prepared_features(prepared_data)
+
+
+def test_prepared_feature_workflow_rejects_invalid_or_single_class_target() -> None:
+    features, target = build_feature_matrix(_sample_ai4i_data())
+    prepared_data = features.copy()
+    prepared_data[TARGET_NAME] = target
+    prepared_data.loc[0, TARGET_NAME] = 2
+
+    with pytest.raises(ValueError, match="binary values"):
+        run_training_workflow_from_prepared_features(prepared_data)
+
+    prepared_data[TARGET_NAME] = 0
+    with pytest.raises(ValueError, match="both target classes"):
+        run_training_workflow_from_prepared_features(prepared_data)
